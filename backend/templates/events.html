@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Events - Local Events{% endblock %}
+
+{% block content %}
+<h2>Upcoming Events</h2>
+<div class="events-container">
+    {% for event in events %}
+    <div class="event-card">
+        <img src="{{ event.image }}" alt="{{ event.title }}">
+        <h3>{{ event.title }}</h3>
+        <p>{{ event.date.strftime('%B %d, %Y') }} | {{ event.location }}</p>
+        <a href="{{ url_for('event_detail', event_id=event.id) }}" class="btn">View Details</a>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

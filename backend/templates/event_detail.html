@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}{{ event.title }} - Local Events{% endblock %}
+
+{% block content %}
+<div class="event-detail">
+    <img src="{{ event.image }}" alt="{{ event.title }}">
+    <h2>{{ event.title }}</h2>
+    <p><strong>Date:</strong> {{ event.date.strftime('%B %d, %Y') }}</p>
+    <p><strong>Location:</strong> {{ event.location }}</p>
+    <p><strong>Category:</strong> {{ event.category }}</p>
+    <p>{{ event.description }}</p>
+    <a href="{{ url_for('events_page') }}" class="btn">Back to Events</a>
+</div>
+{% endblock %}

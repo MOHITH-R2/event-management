@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Home - Local Events{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-text">
+        <h1>Discover Amazing Events Near You</h1>
+        <p>Music, Art, Workshops, and More!</p>
+        <a href="{{ url_for('events_page') }}" class="btn">Explore Events</a>
+    </div>
+    <div class="hero-image">
+        <img src="{{ url_for('static', filename='images/hero.jpg') }}" alt="Events">
+    </div>
+</section>
+{% endblock %}
